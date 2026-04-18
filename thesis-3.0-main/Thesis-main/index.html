@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cabling Simulation</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="sidebar">
+  <h2>Cabling Simulation</h2>
+
+  <label>Mode:</label>
+  <select id="mode-select">
+    <option value="overhead">Existing Overhead</option>
+    <option value="underground">Proposed Underground</option>
+  </select>
+
+  <label>Source:</label>
+  <select id="source-select"></select>
+
+  <label>Destination:</label>
+  <select id="target-select"></select>
+
+  <button id="run-btn">Compute Shortest Path</button>
+
+  <div id="results">
+    <p><strong>Path:</strong> <span id="path-label">—</span></p>
+    <p><strong>Distance:</strong> <span id="distance-label">—</span></p>
+  </div>
+
+  <button id="compare-btn">Compare Results</button>
+
+  <div id="comparison-results">
+    <p><strong>Overhead:</strong> <span id="overhead-result">—</span></p>
+    <p><strong>Underground:</strong> <span id="underground-result">—</span></p>
+  </div>
+</div>
+
+<div id="map"></div>
+
+<!-- ✅ MODAL -->
+<div id="compare-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" id="close-modal">&times;</span>
+
+    <h2>Comparison Visualization</h2>
+
+    <div class="maps-container">
+      <div>
+        <h3>Existing (Overhead)</h3>
+        <div id="map-overhead" class="mini-map"></div>
+        <p id="modal-overhead-path"></p>
+        <p id="modal-overhead-distance"></p>
+      </div>
+
+      <div>
+        <h3>Proposed (Underground)</h3>
+        <div id="map-underground" class="mini-map"></div>
+        <p id="modal-underground-path"></p>
+        <p id="modal-underground-distance"></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-rotate@0.2.0/dist/leaflet-rotate.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
